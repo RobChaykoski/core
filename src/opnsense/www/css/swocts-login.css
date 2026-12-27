@@ -33,6 +33,7 @@ body.page-login .container {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  margin-bottom: 0 !important;
   padding: 32px 15px 0;
 }
 
