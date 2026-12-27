@@ -1,0 +1,206 @@
+/*
+ * SWOCTS Perimeter login experience.
+ * Scoped to the login page so the rest of the theme keeps its stock layout.
+ */
+
+body.page-login {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 600px at 50% -10%, rgba(225, 29, 72, 0.30), transparent 62%),
+    radial-gradient(650px 480px at 105% 105%, rgba(251, 113, 133, 0.12), transparent 60%),
+    linear-gradient(180deg, #05080f 0%, #0b1220 100%) !important;
+  background-attachment: fixed !important;
+  color: #e2e8f0;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+body.page-login::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 72%);
+}
+
+body.page-login .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 15px 0;
+}
+
+body.page-login .container:after {
+  display: none;
+}
+
+body.page-login .login-modal-container {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 18px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(225, 29, 72, 0.38);
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  backdrop-filter: blur(10px);
+}
+
+body.page-login .login-modal-container::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #e11d48 0%, #fb7185 50%, #e11d48 100%);
+}
+
+body.page-login .login-modal-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto !important;
+  padding: 28px 28px 12px !important;
+  text-align: center;
+  background: transparent !important;
+  border-bottom: 0 !important;
+}
+
+body.page-login .login-modal-head .navbar-brand {
+  display: flex;
+  float: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: auto;
+  padding: 0 !important;
+}
+
+body.page-login .swocts-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.page-login .swocts-login-mark {
+  width: auto;
+  height: 62px;
+  filter: drop-shadow(0 10px 24px rgba(225, 29, 72, 0.35));
+}
+
+body.page-login .swocts-login-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+body.page-login .swocts-login-name {
+  color: #f8fafc;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+body.page-login .swocts-login-product {
+  margin-top: 7px;
+  color: #fb7185;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 5.2px;
+  text-transform: uppercase;
+}
+
+body.page-login .swocts-login-tagline {
+  margin: 2px 0 0;
+  color: #94a3b8;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+body.page-login .login-modal-content {
+  padding: 4px 28px 28px !important;
+  color: #e2e8f0;
+}
+
+body.page-login .login-modal-content label {
+  margin-bottom: 6px;
+  color: #cbd5e1;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+body.page-login .login-modal-content .form-control {
+  height: 42px;
+  color: #f8fafc;
+  background: #0b1220;
+  border: 1px solid #263247;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+body.page-login .login-modal-content .form-control:focus {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
+}
+
+body.page-login .login-modal-content .btn-primary {
+  padding: 10px 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
+}
+
+body.page-login .login-modal-content .btn-primary:hover,
+body.page-login .login-modal-content .btn-primary:focus,
+body.page-login .login-modal-content .btn-primary:active {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  box-shadow: 0 12px 28px rgba(225, 29, 72, 0.38);
+}
+
+body.page-login #inputerrors {
+  min-height: 18px;
+  color: #fda4af;
+  font-weight: 600;
+}
+
+body.page-login .login-sso-link-container a,
+body.page-login .login-foot a {
+  color: #fb7185;
+}
+
+body.page-login .login-sso-link-container a:hover,
+body.page-login .login-foot a:hover {
+  color: #fda4af;
+}
+
+body.page-login .login-foot {
+  margin-bottom: 18px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  body.page-login .login-modal-content,
+  body.page-login .login-modal-head {
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+  }
+
+  body.page-login .swocts-login-mark {
+    height: 52px;
+  }
+
+  body.page-login .swocts-login-name {
+    font-size: 27px;
+  }
+}

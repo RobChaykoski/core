@@ -76,10 +76,11 @@ if (isset($config['trigger_initial_wizard']) || isset($_GET['wizard_done'])):
                           echo '<p class="__nomb">' . gettext('To bypass the wizard, click on the logo in the upper left corner.') . "</p>\n";
                       } else {
                           echo '<p>' . sprintf(gettext('Congratulations! %s is now configured.'), $product->name()) . "</p>\n";
-                          echo '<p>' . sprintf(gettext(
-                              'Please consider donating to the project to help us with our overhead costs. ' .
-                              'See %sour website%s to donate or purchase available %s support services.'),
-                              '<a target="_new" href="' . $product->website() . '">', '</a>', $product->name()) . "</p>\n";
+                          echo '<p>' . sprintf(
+                              gettext('Learn more about %s at %s.'),
+                              $product->name(),
+                              '<a target="_new" href="' . $product->website() . '">' . $product->website() . '</a>'
+                          ) . "</p>\n";
                           echo '<p class="__nomb">' . sprintf(gettext('Click to %scontinue to the dashboard%s.'), '<a href="/">', '</a>') . ' ';
                           echo sprintf(gettext('Or click to %scheck for updates%s.'), '<a href="/ui/core/firmware#checkupdate">', '</a>'). "</p>\n";
                       }

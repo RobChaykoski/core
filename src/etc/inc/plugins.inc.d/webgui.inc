@@ -275,6 +275,8 @@ EOD;
 
     $lighty_modules = !empty($config['system']['webgui']['httpaccesslog']) ? ', "mod_accesslog"' : "";
 
+    $product_name = product::getInstance()->name();
+
     $lighty_config = <<<EOD
 #
 # lighttpd configuration file
@@ -300,7 +302,7 @@ server.max-keep-alive-idle = 30
 ## a static document-root, for virtual-hosting take look at the
 ## server.virtual-* options
 server.document-root        = "/usr/local/www/"
-server.tag = "OPNsense"
+server.tag = "{$product_name}"
 
 {$http_rewrite_rules}
 

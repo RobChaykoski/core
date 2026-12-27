@@ -1,9 +1,11 @@
-------------------------------------------------
-|       Hello, this is OPNsense %%CORE_SERIES_FW%%          |           :::::::.
-|                                              |           :::::::::.
-|  Website:     https://opnsense.org/          |        :::        :::
-|  Handbook:    https://docs.opnsense.org/     |        :::        :::
-|  Forums:      https://forum.opnsense.org/    |        :::        :::
-|  Code:        https://github.com/opnsense    |         `:::::::::
-|  Reddit:      https://reddit.com/r/opnsense  |           `:::::::
-------------------------------------------------
+--------------------------------------------------------------
+|                                                            |
+|              S W O C T S   P E R I M E T E R               |
+|                                                            |
+|           Cloud Perimeter Firewall Platform                |
+|                                                            |
+|  Website:   https://swocts.com/                            |
+|  Series:    %%CORE_SERIES_FW%%                             |
+|  Upstream:  https://docs.opnsense.org/                     |
+|                                                            |
+--------------------------------------------------------------

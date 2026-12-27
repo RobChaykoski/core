@@ -26,20 +26,22 @@
 CORE_ABIS?=	26.7
 CORE_FREEBSD?=	15.1
 CORE_ADDITIONS?=#empty
-CORE_MESSAGE?=	Just a dream and the wind to carry me
+# SWOCTS Perimeter branding. Keep CORE_NAME/CORE_ORIGIN as upstream so
+# package names, config paths and update compatibility stay intact.
+CORE_MESSAGE?=	Cloud perimeter firewall platform
 CORE_NAME?=	opnsense
-# adjust src/root/boot/lua/logo-hourglass.lua.in accordingly:
-CORE_NICKNAME?=	Xenial Xenops
+# adjust src/root/boot/lua/logo-swocts.lua.in accordingly:
+CORE_NICKNAME?=	Perimeter
 CORE_TYPE?=	community
 # plugins that were migrated to core are here
 CORE_CONFLICTS?=firewall wireguard wireguard-go
 
 CORE_COMMENT?=		${CORE_PRODUCT} ${CORE_TYPE} release
-CORE_MAINTAINER?=	project@opnsense.org
+CORE_MAINTAINER?=	rob@swocts.com
 CORE_ORIGIN?=		opnsense/${CORE_NAME}
 CORE_PACKAGESITE?=	https://pkg.opnsense.org
-CORE_PRODUCT?=		OPNsense
-CORE_WWW?=		https://opnsense.org/
+CORE_PRODUCT?=		SWOCTS Perimeter
+CORE_WWW?=		https://swocts.com/
 CORE_USER?=		wwwonly
 CORE_UID?=		789
 CORE_GROUP?=		${CORE_USER}
@@ -120,6 +122,6 @@ CORE_DEPENDS?=		ca_root_nss \
 			${CORE_ADDITIONS} \
 			${CORE_DEPENDS_${CORE_ARCH}}
 
-CORE_COPYRIGHT_HOLDER?=	Deciso B.V.
-CORE_COPYRIGHT_WWW?=	https://www.deciso.com/
-CORE_COPYRIGHT_YEARS?=	2014-2026
+CORE_COPYRIGHT_HOLDER?=	SWOCTS
+CORE_COPYRIGHT_WWW?=	https://swocts.com/
+CORE_COPYRIGHT_YEARS?=	2026

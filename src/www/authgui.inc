@@ -365,10 +365,12 @@ function display_login_form($Login_Error)
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#05080f">
 
     <title><?= gettext('Login') ?> | <?= $product->name() ?></title>
 
     <link href="<?= cache_safe(get_themed_filename('/css/main.css')) ?>" rel="stylesheet">
+    <link href="<?= cache_safe('/ui/css/swocts-login.css') ?>" rel="stylesheet">
     <link href="<?= cache_safe(get_themed_filename('/images/favicon.png')) ?>" rel="shortcut icon">
 
     <script src="/ui/js/jquery-3.5.1.min.js"></script>
@@ -382,13 +384,18 @@ function display_login_form($Login_Error)
 
   <div class="container">
     <main class="login-modal-container">
-      <header class="login-modal-head" style="height:50px;">
+      <header class="login-modal-head">
         <div class="navbar-brand">
-    <?php if (get_themed_filename('/images/default-logo.svg', true)) : ?>
-          <img src="<?= cache_safe(get_themed_filename('/images/default-logo.svg')) ?>" height="30" alt="logo" />
-    <?php else : ?>
-          <img src="<?= cache_safe(get_themed_filename('/images/default-logo.png')) ?>" height="30" alt="logo" />
-    <?php endif ?>
+          <div class="swocts-login-brand">
+            <?php if (get_themed_filename('/images/icon-logo.svg', true)) : ?>
+              <img class="swocts-login-mark" src="<?= cache_safe(get_themed_filename('/images/icon-logo.svg')) ?>" alt="" />
+            <?php endif ?>
+            <div class="swocts-login-wordmark">
+              <span class="swocts-login-name">SWOCTS</span>
+              <span class="swocts-login-product">Perimeter</span>
+            </div>
+          </div>
+          <p class="swocts-login-tagline"><?= gettext('Cloud perimeter firewall platform') ?></p>
         </div>
       </header>
 
