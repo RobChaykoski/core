@@ -85,10 +85,17 @@ class PlatformTLSAdaptor(HTTPAdapter):
                     elif item == 'TLSv1.3':
                         cls.ssl_context.minimum_version = ssl.TLSVersion.TLSv1_3
             if openssl_conf['groups']:
-                # XXX: We can only select a single curve here instead of a group
-                #      although this is very flaky, we should choose one to prevent accepting ffdhe2048
-                #      which is enabled by default in openssl.
-                cls.ssl_context.set_ecdh_curve(openssl_conf['groups'].split(':')[0])
+                # Python's ssl.set_ecdh_curve() only accepts classic elliptic
+                # curves, not post-quantum hybrid KEM groups (X25519MLKEM768,
+                # SecP256r1MLKEM768, SecP384r1MLKEM1024). When PQ groups are
+                # configured, leave the OpenSSL default group list alone so
+                # hybrid key exchange stays available.
+                classic_groups = [
+                    g for g in openssl_conf['groups'].split(':')
+                    if 'MLKEM' not in g.upper()
+                ]
+                if classic_groups and len(classic_groups) == len(openssl_conf['groups'].split(':')):
+                    cls.ssl_context.set_ecdh_curve(classic_groups[0])
 
         return cls.ssl_context
 

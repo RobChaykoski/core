@@ -34,6 +34,13 @@ import ujson
 
 if __name__ == '__main__':
     result = {}
+    # Post-quantum hybrid TLS 1.3 groups (OpenSSL 3.5+, RFC 9370/8446 style
+    # X25519MLKEM768 etc.). Not returned by "openssl ecparam -list_curves"
+    # because they are KEM combinations rather than classic elliptic curves.
+    for item in [
+        'X25519MLKEM768', 'SecP256r1MLKEM768', 'SecP384r1MLKEM1024'
+    ]:
+        result[item] = item
     # dhgroup params can't be queried from openssl.
     for item in ['ffdhe2048', 'ffdhe3072', 'ffdhe4096', 'ffdhe6144', 'ffdhe8192', 'X25519', 'X448']:
         result[item] = item

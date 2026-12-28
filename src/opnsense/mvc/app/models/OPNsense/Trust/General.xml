@@ -53,6 +53,21 @@
                 <o13 value="RSA+SHA512"/>
                 <o14 value="ECDSA+SHA224"/>
                 <o15 value="RSA+SHA224"/>
+                <o16 value="ML-DSA-44"/>
+                <o17 value="ML-DSA-65"/>
+                <o18 value="ML-DSA-87"/>
+                <o19 value="SLH-DSA-SHA2-128s"/>
+                <o20 value="SLH-DSA-SHA2-128f"/>
+                <o21 value="SLH-DSA-SHA2-192s"/>
+                <o22 value="SLH-DSA-SHA2-192f"/>
+                <o23 value="SLH-DSA-SHA2-256s"/>
+                <o24 value="SLH-DSA-SHA2-256f"/>
+                <o25 value="SLH-DSA-SHAKE-128s"/>
+                <o26 value="SLH-DSA-SHAKE-128f"/>
+                <o27 value="SLH-DSA-SHAKE-192s"/>
+                <o28 value="SLH-DSA-SHAKE-192f"/>
+                <o29 value="SLH-DSA-SHAKE-256s"/>
+                <o30 value="SLH-DSA-SHAKE-256f"/>
             </OptionValues>
         </SignatureAlgorithms>
         <groups type="JsonKeyValueStoreField">

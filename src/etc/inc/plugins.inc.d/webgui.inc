@@ -418,16 +418,17 @@ EOD;
         $lighty_config .= "ssl.privkey = \"{$key_location}\"\n";
         $lighty_config .= "ssl.pemfile = \"{$cert_location}\"\n";
 
-        if (empty($config['system']['webgui']['ssl-ciphers'])) {
-            /* harden TLS for PCI conformance */
-            $lighty_config .= <<<EOD
-ssl.openssl.ssl-conf-cmd = (
-    "MinProtocol" => "TLSv1.2",
-    "Options" => "-ServerPreference,-KTLS",
-    "CipherString" => "EECDH+AESGCM:AES256+EECDH:CHACHA20:!SHA1:!SHA256:!SHA384"
-)
+        /* prefer post-quantum hybrid KEM groups, then classic curves */
+        $swocts_pq_groups = 'X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1';
 
-EOD;
+        if (empty($config['system']['webgui']['ssl-ciphers'])) {
+            /* harden TLS for PCI conformance, keep PQ hybrid key exchange */
+            $lighty_config .= "ssl.openssl.ssl-conf-cmd = (\n";
+            $lighty_config .= "    \"MinProtocol\" => \"TLSv1.2\",\n";
+            $lighty_config .= "    \"Options\" => \"-ServerPreference,-KTLS\",\n";
+            $lighty_config .= "    \"Groups\" => \"{$swocts_pq_groups}\",\n";
+            $lighty_config .= "    \"CipherString\" => \"EECDH+AESGCM:AES256+EECDH:CHACHA20:!SHA1:!SHA256:!SHA384\"\n";
+            $lighty_config .= ")\n\n";
         } else {
             // use the same supported ciphers source as system_advanced_admin.php page do (its not a full list. but its openssl defaults)
             $sys_ciphers = json_decode(configd_run("system ssl ciphers"), true);
@@ -439,7 +440,8 @@ EOD;
             $tls13_suites_selected = array_intersect($tls13_suites, $suites_selected);
             $tlsminproto = empty($tls_suites_selected) ? 'TLSv1.3' : 'TLSv1';
             $lighty_config .= "ssl.openssl.ssl-conf-cmd = (\n";
-            $lighty_config .= "    \"MinProtocol\" => \"{$tlsminproto}\"";
+            $lighty_config .= "    \"MinProtocol\" => \"{$tlsminproto}\",\n";
+            $lighty_config .= "    \"Groups\" => \"{$swocts_pq_groups}\"";
             if ($tls13_suites_selected) {
                 $lighty_config .= ",\n    \"Ciphersuites\" => \"" . implode(":", $tls13_suites_selected) . "\"";
             }
